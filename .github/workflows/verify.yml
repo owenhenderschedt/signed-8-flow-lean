@@ -1,0 +1,21 @@
+name: Verify Flow8
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
+        with:
+          auto-config: 'false'
+          use-mathlib-cache: 'false'
+      - name: Fetch mathlib build artifacts
+        run: xargs lake exe cache get < scripts/mathlib-cache-roots.txt
+      - name: Build the proof and check axiom dependencies
+        run: ./verify.sh

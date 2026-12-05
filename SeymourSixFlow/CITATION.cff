@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Please cite the original mathematical source and this Lean implementation."
+title: "Seymour's 6-Flow Theorem in Lean"
+type: software
+authors:
+  - name: "IIIS Lean"
+repository-code: "https://github.com/iiis-lean/SeymourSixFlow"
+license: Apache-2.0
+version: 1.0.0
+date-released: 2026-09-17
+references:
+  - type: article
+    title: "A short proof of Seymour's 6-flow theorem"
+    authors:
+      - family-names: DeVos
+        given-names: Matt
+      - family-names: Nurse
+        given-names: Kathryn
+    year: 2023
+    identifiers:
+      - type: arxiv
+        value: "2307.04768v1"

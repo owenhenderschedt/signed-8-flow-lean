@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Please cite this software when referring to the Lean formalization."
+title: "Every flow-admissible signed graph has a nowhere-zero 8-flow: Lean formalization"
+type: software
+authors:
+  - family-names: Echeverría
+    given-names: Henry
+  - family-names: Henderschedt
+    given-names: Owen
+version: 0.1.0
+license: Apache-2.0
+abstract: "Lean 4 formalization of the nowhere-zero integer 8-flow theorem for finite flow-admissible signed graphs, including loops and parallel edges. The source includes a map to the manuscript and an axiom check for the main theorem."
+keywords:
+  - signed graphs
+  - nowhere-zero flows
+  - graph theory
+  - Lean 4
+  - formal verification

@@ -1,0 +1,5 @@
+IIIS Lean publication, 2026. Original mathematical authorship is unchanged.
+
+Matt DeVos and Kathryn Nurse, *A short proof of Seymour's 6-flow theorem*, arXiv:2307.04768v1 (2023).
+
+Lean code and original IIIS Lean documentation are licensed under Apache-2.0; see LICENSE. The bundled paper source is licensed under CC-BY-4.0 and retains its authorship; the license is reproduced in LICENSES/CC-BY-4.0.txt. Lean Constellation branding/assets retain the MIT license, reproduced in LICENSES/Lean-Constellation-MIT.txt.
