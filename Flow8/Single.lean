@@ -77,10 +77,11 @@ theorem single_shape (G : SignedGraph V E) (S : Finset V)
   rw [Finset.card_erase_of_mem ha, hcard] at hle
   exact hs.2 Y (Finset.erase_ssubset hu) ⟨hY, hYproper, by omega⟩
 
-/-- A single cut-piece in a flow-admissible connected cubic signed graph
-allows every light boundary value. -/
-theorem single_extension (G : SignedGraph V E) (S : Finset V)
-    (hc : G.underlying.Connected) (h3 : G.Cubic) (ha : G.FlowAdmissible)
+/-- Cut-piece extension (1). Unbalance of the piece suffices to show
+that the loop at its only vertex is negative. -/
+theorem single_extension_of_unbalanced (G : SignedGraph V E) (S : Finset V)
+    (hc : G.underlying.Connected) (h3 : G.Cubic)
+    (hunbalanced : ¬ ∃ σ, G.SwitchesPositive S σ)
     (hs : G.CutPiece S) (port : E) (hcut : G.boundary S = {port})
     (s : ℤ) (hlight : Light s) :
     ∃ x : E → ℤ, G.LocalFlow (↑S : Set V) 8 x ∧ x port = s := by
@@ -144,7 +145,7 @@ theorem single_extension (G : SignedGraph V E) (S : Finset V)
     · exact Or.inr hd
   have hl : G.negative loop := by
     by_contra hnonneg
-    apply G.not_switch_positive_single hcut ha
+    apply hunbalanced
     refine ⟨fun _ => 1, fun _ _ => Or.inl rfl, ?_⟩
     intro e he₀ he₁
     simp only [Finset.mem_singleton] at he₀ he₁
@@ -156,5 +157,15 @@ theorem single_extension (G : SignedGraph V E) (S : Finset V)
       cases b <;> simp_all
   simpa using one_vertex_extension G u loop port hlp b hl₀ hl₁ hl hb hb'
     honly s hlight
+
+/-- In the global assembly, flow-admissibility implies unbalance on
+each side of a bridge. Keep the original interface for that application. -/
+theorem single_extension (G : SignedGraph V E) (S : Finset V)
+    (hc : G.underlying.Connected) (h3 : G.Cubic) (ha : G.FlowAdmissible)
+    (hs : G.CutPiece S) (port : E) (hcut : G.boundary S = {port})
+    (s : ℤ) (hlight : Light s) :
+    ∃ x : E → ℤ, G.LocalFlow (↑S : Set V) 8 x ∧ x port = s :=
+  single_extension_of_unbalanced G S hc h3 (G.not_switch_positive_single hcut ha)
+    hs port hcut s hlight
 
 end Flow8.CutPiece

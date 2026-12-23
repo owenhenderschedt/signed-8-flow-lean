@@ -17,18 +17,33 @@ vertex and values of absolute value between 1 and 7.
 | The remaining components | [`RemainingSeedGeometry`](Flow8/RemainingSeedGeometry.lean), [`RemainingLocal`](Flow8/RemainingLocal.lean), [`RemainderOracle`](Flow8/RemainderOracle.lean) |
 | Global gluing | [`PartitionAssembly`](Flow8/PartitionAssembly.lean), [`Manuscript`](Flow8/Manuscript.lean), [`Theorem`](Flow8/Theorem.lean), [`Verified`](Flow8/Verified.lean) |
 
-The two-involution
-labeling in `Pairing.lean` is the light/heavy labeling of paired ends. The same edge contributes two distinct ends even when
-it is a quotient loop.
+## Statements in the revised paper
 
-The formal proof supplies the reduction to cubic graphs before using
-cubicity. It also makes explicit two details needed to apply the local
-lemmas. The cut bound in the remaining-component lemma is for nonempty,
-connected **proper** subshores, and the required nonheavy ports are
-counted separately. Local signed contributions are converted back to
-values in the fixed bidirection before gluing.
+Import [Flow8.Paper](Flow8/Paper.lean) to use the statements below. Names in the table are relative to the namespace `Flow8`.
 
-## Claim 10 of the December 5 manuscript
+| Statement | Declaration |
+| --- | --- |
+| Remaining-component lemma | `SignedGraph.remaining_component_extension` |
+| Cut-piece extension lemma, all three parts in order | `SignedGraph.cut_piece_extension` |
+| Path of cut-pieces with one boundary edge | `Assembly.chain_end_single` |
+| Path of cut-pieces with two boundary edges | `Assembly.chain_path_values` |
+| Appendix theorem for 3-edge-connected graphs | `threeConnectedEight` |
+
+**Remaining components.** The cut condition applies to nonempty connected proper subsets of the chosen vertex set. For an arbitrary nonempty proper subset, each component has its boundary contained in the boundary of the subset. This gives the cut bound used in [RemainingLocal](Flow8/RemainingLocal.lean). The equivalence `π` partitions the boundary into `H`, `L` and `D`. The two size conditions are `Subsingleton D` and `2 ≤ Fintype.card L + Fintype.card D`. They imply that `L` is nonempty. The routing hypothesis allows walks of length zero. [LightLight](Flow8/LightLight.lean) uses the case of two boundary edges with one prescribed light value, one other light value and no heavy edges.
+
+**Cut-pieces.** The paper characterizes unbalance by the impossibility of switching all internal edges positive. This is the hypothesis `¬ ∃ σ, G.SwitchesPositive P σ`. For a one-edge boundary, [Single](Flow8/Single.lean) uses it to show the unique loop is negative. The global assembly can also derive this hypothesis from flow-admissibility via `not_switch_positive_single`. For two boundary edges, [DoubleLocal](Flow8/DoubleLocal.lean) handles a heavy and a light value, and [LightLight](Flow8/LightLight.lean) handles two light values. Each conclusion refers to the original bidirection.
+
+**Paths.** [Assembly](Flow8/Assembly.lean) represents each two-edge boundary by a relation on the possible pairs of values. Composition identifies the two uses of a shared edge. For fixed light `s`, the three conclusions for `(s,t)`, `(s,−6)` and `(s,6)` allow separate choices of local flows. [PartitionAssembly](Flow8/PartitionAssembly.lean) establishes the relations for the actual pieces. [ConcreteAssembly](Flow8/ConcreteAssembly.lean) converts compatible assignments into flows.
+
+**Appendix.** [ThreeConnectedLift](Flow8/ThreeConnectedLift.lean) gives the direct argument from the balanced modular flow. The proof uses `noPorts_start_even` for parity and `noPorts_extension` for the factor argument. It separates components consisting of a subdivision vertex, components meeting a proper nonempty set of original vertices and components containing all original vertices. The general 8-flow proof uses this same lift in the 3-edge-connected case.
+
+## Choices in the global proof
+
+- In the balanced two-edge case the paper invokes Jaeger’s theorem. [Manuscript](Flow8/Manuscript.lean) obtains the three binary coordinates from an integer 8-flow on the smaller positive graph by induction.
+- The paper takes the symmetric difference of fundamental cycles to obtain an even edge set whose complement is a forest. [EvenSubgraph](Flow8/EvenSubgraph.lean) maximizes the size of the even edge set. A cycle in its complement would enlarge that set.
+- The paper minimizes total path length in a spanning tree. [TerminalPaths](Flow8/TerminalPaths.lean) minimizes the total length of walks in the connected graph. [Pairing](Flow8/Pairing.lean) alternates heavy and light labels using the two pairings of ends. A loop in the quotient has two distinct ends.
+
+## Tutte's inequality for the remaining-component lemma
 
 In [RemainingTutte.lean](Flow8/RemainingTutte.lean), `extends_of_factor_criterion` verifies the required Tutte inequality for the auxiliary network. Its proof separates the cases for the terminal vertex, components containing an original vertex, and components consisting of a subdivision vertex. In the same file, `extendFlow` applies `exists_factor` from [FactorCriterion.lean](Flow8/FactorCriterion.lean).
 

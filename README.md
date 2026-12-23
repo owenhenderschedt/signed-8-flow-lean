@@ -19,6 +19,7 @@ This declaration is in the namespace `Flow8`. The graph model represents the two
 | To find | Open |
 | --- | --- |
 | The public theorems, including `Flow8.eightFlow` | [Verified.lean](Flow8/Verified.lean) |
+| The two extension lemmas, the path claim and the appendix theorem | [Paper.lean](Flow8/Paper.lean) |
 | Flow admissibility, conservation, and the integer bound | [Basic.lean](Flow8/Basic.lean) |
 | Correspondence between the manuscript and the Lean modules | [Proof map](ProofMap.md) |
 | The type checks and transitive axiom checks | [Verification.lean](Flow8/Verification.lean) |
@@ -35,7 +36,7 @@ xargs lake exe cache get < scripts/mathlib-cache-roots.txt
 
 The toolchain is Lean **4.35.0**. Lake uses the checked-in manifest for the dependency revisions. The middle command downloads precompiled mathlib dependencies to speed up a fresh build. The verification script runs `lake build` and `lake build Flow8.Verification`. Building the project from a clean checkout also compiles the required GraphMinor and SeymourSixFlow modules.
 
-The verification module checks the public theorem types and traverses the axioms used by five declarations, including the final 8-flow theorem and the balanced-flow input. It raises an error if any axiom falls outside `propext`, `Classical.choice`, and `Quot.sound`. In particular, a dependency on `sorryAx` fails the check.
+The verification module checks the public theorem types and audits the axioms used by the main theorem, the balanced-flow input, the two extension lemmas, both parts of the path claim and the three-edge-connected theorem. It raises an error if any axiom falls outside `propext`, `Classical.choice`, and `Quot.sound`. In particular, a dependency on `sorryAx` fails the check.
 
 ## Citation and licenses
 
