@@ -7,7 +7,7 @@ authors:
     given-names: Henry
   - family-names: Henderschedt
     given-names: Owen
-version: 0.1.0
+version: 0.2.0
 license: Apache-2.0
 abstract: "Lean 4 formalization of the nowhere-zero integer 8-flow theorem for finite flow-admissible signed graphs, including loops and parallel edges. The source includes a map to the manuscript and an axiom check for the main theorem."
 keywords:

@@ -1,5 +1,5 @@
 name = "flow8"
-version = "0.1.0"
+version = "0.2.0"
 defaultTargets = ["Flow8"]
 
 # Match the elaboration settings used in the checked proof. These do not
